@@ -10,7 +10,7 @@ Como diferentes algoritmos de classificação e seus parâmetros afetam a taxa d
 
 ## Dados
 
-- **Fonte:** subconjunto da base *CBCL Face Database #1*, produzida pelo MIT Center for Biological and Computation Learning (CBCL). Referência: [CBCL Face Database, MIT](http://cbcl.mit.edu/software-datasets/FaceData2.html).
+- **Fonte:** subconjunto da base *CBCL Face Database #1*, produzida pelo MIT Center of Biological and Computation Learning (CBCL), conforme citado no relatório.
 - **Conteúdo:** 250 imagens, sendo 129 faces e 122 não faces, reduzidas a 19 x 19 pixels.
 - **Atributos:** 361 atributos reais (um por pixel) e uma classe binária (`face` ou `non-face`).
 - **Formato:** ARFF (`dataface.arff`). O arquivo não está neste repositório.
@@ -51,9 +51,9 @@ As capturas das telas do Weka estão em `imagens/`:
 
 ## Referências
 
-- Witten, I. H.; Frank, E.; Hall, M. A.; Pal, C. J. *Data Mining: Practical Machine Learning Tools and Techniques*. 4. ed. Morgan Kaufmann, 2016.
-- Weka 3: Machine Learning Software in Java. Disponível em: https://www.cs.waikato.ac.nz/ml/weka/.
-- MIT CBCL, *CBCL Face Database #1*. Disponível em: http://cbcl.mit.edu/software-datasets/FaceData2.html.
+- BOUCKAERT, Remco; FRANK, Eibe; HALL, Mark; KIRKBY, Richard; REUTEMANN, Peter; SEEWALD, Alex; SCUSE, David. *WEKA Manual for Version 3-9-3*. The University of Waikato, setembro de 2018.
+- WEKA 3: Machine Learning Software in Java. Disponível em: https://www.cs.waikato.ac.nz/ml/weka/.
+- WITTEN, Ian H.; FRANK, Eibe; HALL, Mark A. *Data Mining: Practical Machine Learning Tools and Techniques*. 3. ed. Morgan Kaufmann, 2011.
 
 ## Tecnologias
 
