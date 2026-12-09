@@ -1,55 +1,64 @@
-# Projeto Integrador em Ciência de Dados II: controle de entrada e saída escolar
+# Projeto Integrador em Ciência de Dados IV-A: classificação de imagens de faces com Weka
 
-Simulador em Python do controle de entradas e saídas de alunos, professores e visitantes em uma escola. O projeto aplica estruturas de dados vistas no curso para resolver problemas típicos da portaria.
+Experimentos de aprendizado de máquina no Weka para distinguir imagens de **faces** de **não faces**, comparando árvore de decisão (J48), Naive Bayes e redes neurais (MultilayerPerceptron).
 
-## Problema
+> **Referência do trabalho:** relatório do Projeto Integrador em Ciência de Dados IV-A, outubro de 2023. Os valores deste README foram transcritos do relatório original.
 
-Muitas escolas ainda registram entradas, saídas e horários de forma manual ou em planilhas. O simulador mostra como estruturas de dados podem organizar esse fluxo:
+## Pergunta
 
-- **Fila** para o atendimento na portaria, na ordem de chegada.
-- **Pilha** para o histórico de movimentações, com a opção de desfazer a última operação.
-- **Lista encadeada ou tabela hash** para buscar um aluno ou visitante pela matrícula ou documento.
-
-## Escopo
-
-- Registrar entrada e saída de pessoas, com horário.
-- Atender a fila da portaria e informar o tempo de espera.
-- Desfazer a última movimentação registrada.
-- Buscar uma pessoa pela matrícula em tempo aproximadamente constante.
-- Gerar um relatório simples de movimentações por período.
+Como diferentes algoritmos de classificação e seus parâmetros afetam a taxa de acerto e o tempo de treinamento na tarefa de detectar faces?
 
 ## Dados
 
-Os dados são gerados pelo próprio simulador, de forma aleatória e controlada, para permitir testes repetíveis. Nenhum dado pessoal real é usado.
+- **Fonte:** subconjunto da base *CBCL Face Database #1*, produzida pelo MIT Center for Biological and Computation Learning (CBCL). Referência: [CBCL Face Database, MIT](http://cbcl.mit.edu/software-datasets/FaceData2.html).
+- **Conteúdo:** 250 imagens, sendo 129 faces e 122 não faces, reduzidas a 19 x 19 pixels.
+- **Atributos:** 361 atributos reais (um por pixel) e uma classe binária (`face` ou `non-face`).
+- **Formato:** ARFF (`dataface.arff`). O arquivo não está neste repositório.
 
-## Complexidade
+## Metodologia
 
-A análise de complexidade de cada operação será documentada em `docs/`.
+- Avaliação com **Percentage split**: 66% para treino e 34% para teste, com 85 instâncias de teste.
+- Ferramenta: Weka Explorer, aba *Classify*.
+- Parte 1: árvore de decisão J48, com e sem *reducedErrorPruning*.
+- Parte 2: Naive Bayes, com e sem *UseSupervisedDiscretization*.
+- Parte 3: redes neurais, variando *learning rate* (0,1 e 0,3), *hidden layers* (5, 10 e 20) e *Training Time*.
 
-## Como executar
+## Principais resultados
 
-```bash
-git clone https://github.com/tatianefranco/projeto-integrador-ciencia-dados-II-controle-acesso.git
-cd projeto-integrador-ciencia-dados-II-controle-acesso
-pip install -r requirements.txt
-python -m pytest tests/
-```
+| Modelo | Configuração | Taxa de acerto |
+|---|---|---|
+| J48 (árvore de decisão) | padrão | 71,76% |
+| Naive Bayes | padrão | 64,71% (55 de 85) |
+| MultilayerPerceptron | melhor configuração do experimento (learning rate 0,3, 20 hidden layers) | o relatório indica a opção 6 da tabela como a de melhor taxa |
 
-## Estrutura
+As capturas das telas do Weka estão em `imagens/`:
 
-```
-├── README.md
-├── requirements.txt
-├── src/       implementação das estruturas e do simulador
-├── tests/     testes automatizados
-├── docs/      relatório de complexidade
-└── imagens/   capturas ou gráficos, se houver
-```
+![Resultado do J48 no Weka](imagens/01-weka-arvore-j48.png)
+
+![Resultado do Naive Bayes no Weka](imagens/02-weka-naive-bayes.png)
+
+## Conclusões do relatório
+
+- A poda da árvore alterou o tamanho do modelo e a taxa de acerto, e o relatório discute esse efeito.
+- A discretização dos atributos mudou o resultado do Naive Bayes.
+- Aumentar o tempo de treinamento das redes neurais nem sempre melhora o resultado, porque pode levar a overfitting.
+
+## Limitações
+
+- A base é pequena (250 imagens), o que limita a generalização dos resultados.
+- Os experimentos foram feitos com uma única divisão de treino e teste, sem validação cruzada.
+- Os resultados foram transcritos do relatório, sem nova execução.
+
+## Referências
+
+- Witten, I. H.; Frank, E.; Hall, M. A.; Pal, C. J. *Data Mining: Practical Machine Learning Tools and Techniques*. 4. ed. Morgan Kaufmann, 2016.
+- Weka 3: Machine Learning Software in Java. Disponível em: https://www.cs.waikato.ac.nz/ml/weka/.
+- MIT CBCL, *CBCL Face Database #1*. Disponível em: http://cbcl.mit.edu/software-datasets/FaceData2.html.
 
 ## Tecnologias
 
-Python, pytest.
+Weka 3.
 
 ## Status
 
-Em desenvolvimento.
+Experimentos concluídos no trabalho original. Repositório publicado com as capturas de tela.
